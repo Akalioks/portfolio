@@ -47,6 +47,13 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && modal.classList.contains("open")) closeCase(); });
   var m = location.hash.match(/^#project-(.+)$/); if (m) openCase(m[1]);
 
+  /* ---------- Language switcher: stay on the same section or project ---------- */
+  $$(".lang-switch a").forEach(function (a) {
+    a.addEventListener("click", function () {
+      if (location.hash) a.setAttribute("href", a.getAttribute("href").split("#")[0] + location.hash);
+    });
+  });
+
   /* ---------- Nav: mobile menu & theme ---------- */
   var links = $("#navLinks");
   $("#menuBtn").addEventListener("click", function () { links.classList.toggle("open"); });

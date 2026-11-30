@@ -19,7 +19,7 @@ A static site with no framework. All content is pre-rendered into `index.html`, 
 
 ## How it's built
 
-`index.html` is generated from `template.html` and `config.js` (Node.js only, no packages):
+The site comes in three languages: English at `/` (prices in USD), Estonian at `/et/` and Russian at `/ru/` (prices in EUR). The pages are generated from `template.html` and the config files (Node.js only, no packages):
 
 ```
 node build.js
@@ -27,9 +27,10 @@ node build.js
 
 | File | Contents |
 |---|---|
-| `config.js` | All content: contacts, services, prices, FAQ, projects, SEO |
+| `config.js` | All English content: contacts, services, prices, FAQ, projects, SEO, interface labels |
+| `config.et.js`, `config.ru.js` | Estonian and Russian versions: only what differs from `config.js` |
 | `template.html` | Page structure and meta tags |
-| `build.js` | Renders `index.html` |
+| `build.js` | Renders `index.html`, `et/index.html` and `ru/index.html` |
 | `styles.css` | Design, light and dark themes |
 | `app.js` | Interactivity only: filters, project modal, menu, theme |
 | `og-image.png`, `og/og-image.html` | Link preview image and its source |
