@@ -3,6 +3,10 @@
    Меняйте тексты, ссылки и проекты в этом файле. HTML трогать не нужно.
    После правок запустите:  node build.js  (пересоберёт index.html)
    Совет: не используйте длинное тире (—), пишите короткими фразами.
+
+   Это английская версия сайта (цены в $). Эстонская и русская версии
+   (цены в €) лежат в config.et.js и config.ru.js: там только то, что
+   отличается от этого файла. Ссылки, стек и демо берутся отсюда.
    ===================================================================== */
 
 window.SITE = {
@@ -11,12 +15,40 @@ window.SITE = {
   initials: "AK",
   photo: "img/aleks.webp", // квадратное фото; пусто = вместо фото будут инициалы
   role: "Telegram Bot Developer",
+  roleLine: "Telegram Bot Developer in Estonia", // подпись под именем в первом экране
   headline: "Telegram bots that take bookings, orders and payments for small businesses",
   sub: "Your customers book a time, place an order or get an answer in the chat app they already use. Every request lands in your Telegram or a Google Sheet, so nobody copies orders out of DMs by hand.",
   location: "Estonia, EU (GMT+2)",
   languages: "English, Russian",
   responseTime: "Usually replies within a few hours",
   available: true, // false = скрыть зелёный бейдж «Available»
+
+  // ---------- Надписи интерфейса (меню, заголовки разделов, кнопки) ----------
+  ui: {
+    language: "Language",
+    navServices: "Services", navWork: "Work", navAbout: "About", navPricing: "Pricing", navContact: "Contact",
+    hireMe: "Hire me", toggleTheme: "Toggle theme", menu: "Menu", close: "Close",
+    available: "Available for new projects",
+    emailMe: "Email me", messageTelegram: "Message on Telegram", hireUpwork: "Hire me on Upwork", resume: "Resume (PDF)",
+    servicesEyebrow: "Services", servicesTitle: "What I can build for you",
+    workEyebrow: "Portfolio", workTitle: "Six projects you can try right now",
+    workSub: "All of them are live. Open a project to see the problem it solves, what it does and its code on GitHub.",
+    filters: { all: "All", bot: "Telegram Bots", miniapp: "Mini Apps", ai: "AI", web: "Websites" },
+    liveDemo: "Live demo", inDevelopment: "In development",
+    inDevelopmentNote: "This project is still in development. A live demo is coming soon.",
+    viewCase: "View case study",
+    caseProblem: "The problem", caseSolution: "The solution", caseStack: "Tech stack", caseResult: "Result",
+    tryDemo: "Try the demo", openSite: "Open site", watchVideo: "Watch video", sourceCode: "Source code",
+    mockBot: "bot", mockMiniApp: "mini app", mockCart: "View cart · 2 items",
+    aboutEyebrow: "About", aboutTitle: "Hi, I'm Aleks",
+    processEyebrow: "How I work", processTitle: "From first message to launch",
+    pricingEyebrow: "Prices", pricingTitle: "Starting prices",
+    pricingSub: "Every project is different, so these are starting points. You get a fixed quote before any work begins.",
+    popular: "Most popular", getQuote: "Get a quote",
+    faqEyebrow: "FAQ", faqTitle: "Common questions",
+    contactTitle: "Tell me about your project",
+    contactSub: "A few lines are enough: what your business does and what you'd like to automate. I'll reply with questions or a rough plan and price, usually the same day."
+  },
 
   // ---------- Блок «About» ----------
   about: [

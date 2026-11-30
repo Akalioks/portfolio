@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{lang}}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,6 +7,7 @@
   <meta name="description" content="{{description}}">
   <meta name="author" content="{{name}}">
   <link rel="canonical" href="{{siteUrl}}">
+  {{hreflang}}
 
   <!-- Open Graph: link previews in Telegram, LinkedIn, Slack, WhatsApp, Facebook -->
   <meta property="og:type" content="website">
@@ -18,7 +19,8 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="{{ogImageAlt}}">
-  <meta property="og:locale" content="en_US">
+  <meta property="og:locale" content="{{ogLocale}}">
+  {{ogAlternates}}
   <!-- X / Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{pageTitle}}">
@@ -28,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="{{base}}styles.css">
   <script>
     try { var t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
   </script>
@@ -38,16 +40,17 @@
     <div class="container nav-inner">
       <a href="#top" class="logo"><span class="logo-mark">{{initials}}</span><span>{{name}}</span></a>
       <nav class="nav-links" id="navLinks">
-        <a href="#services">Services</a>
-        <a href="#work">Work</a>
-        <a href="#about">About</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#contact">Contact</a>
+        <a href="#services">{{ui.navServices}}</a>
+        <a href="#work">{{ui.navWork}}</a>
+        <a href="#about">{{ui.navAbout}}</a>
+        <a href="#pricing">{{ui.navPricing}}</a>
+        <a href="#contact">{{ui.navContact}}</a>
       </nav>
       <div class="nav-actions">
-        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme"></button>
-        <a class="btn btn-primary btn-sm" href="#contact">Hire me</a>
-        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu">{{icon.menu}}</button>
+        <nav class="lang-switch" aria-label="{{ui.language}}">{{langLinks}}</nav>
+        <button class="icon-btn" id="themeToggle" aria-label="{{ui.toggleTheme}}"></button>
+        <a class="btn btn-primary btn-sm" href="#contact">{{ui.hireMe}}</a>
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="{{ui.menu}}">{{icon.menu}}</button>
       </div>
     </div>
   </header>
@@ -60,7 +63,7 @@
           {{availPill}}
           <div class="hero-person">
             {{heroAvatar}}
-            <div><strong>{{name}}</strong><span>{{role}} in Estonia</span></div>
+            <div><strong>{{name}}</strong><span>{{roleLine}}</span></div>
           </div>
           <h1>{{headline}}</h1>
           <p class="lead">{{sub}}</p>
@@ -82,8 +85,8 @@
     <section id="services" class="section">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Services</p>
-          <h2>What I can build for you</h2>
+          <p class="eyebrow">{{ui.servicesEyebrow}}</p>
+          <h2>{{ui.servicesTitle}}</h2>
         </div>
         <div class="grid-4">
           {{services}}
@@ -95,9 +98,9 @@
     <section id="work" class="section section-alt">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Portfolio</p>
-          <h2>Six projects you can try right now</h2>
-          <p class="muted">All of them are live. Open a project to see the problem it solves, what it does and its code on GitHub.</p>
+          <p class="eyebrow">{{ui.workEyebrow}}</p>
+          <h2>{{ui.workTitle}}</h2>
+          <p class="muted">{{ui.workSub}}</p>
         </div>
         <div class="filters" id="filters" role="tablist">{{filters}}</div>
         <div class="grid-3" id="projectsGrid">
@@ -112,8 +115,8 @@
         {{aboutPhoto}}
         <div>
           <div class="section-head">
-            <p class="eyebrow">About</p>
-            <h2>Hi, I'm Aleks</h2>
+            <p class="eyebrow">{{ui.aboutEyebrow}}</p>
+            <h2>{{ui.aboutTitle}}</h2>
           </div>
           <div class="about-text">
             {{about}}
@@ -128,8 +131,8 @@
     <section id="process" class="section section-alt">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">How I work</p>
-          <h2>From first message to launch</h2>
+          <p class="eyebrow">{{ui.processEyebrow}}</p>
+          <h2>{{ui.processTitle}}</h2>
         </div>
         <ol class="steps">
           {{process}}
@@ -141,9 +144,9 @@
     <section id="pricing" class="section">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Prices</p>
-          <h2>Starting prices</h2>
-          <p class="muted">Every project is different, so these are starting points. You get a fixed quote before any work begins.</p>
+          <p class="eyebrow">{{ui.pricingEyebrow}}</p>
+          <h2>{{ui.pricingTitle}}</h2>
+          <p class="muted">{{ui.pricingSub}}</p>
         </div>
         <div class="grid-4">
           {{pricing}}
@@ -155,8 +158,8 @@
     <section class="section section-alt">
       <div class="container narrow">
         <div class="section-head">
-          <p class="eyebrow">FAQ</p>
-          <h2>Common questions</h2>
+          <p class="eyebrow">{{ui.faqEyebrow}}</p>
+          <h2>{{ui.faqTitle}}</h2>
         </div>
         <div class="faq">
           {{faq}}
@@ -169,8 +172,8 @@
       <div class="container">
         <div class="cta-card">
           <div>
-            <h2>Tell me about your project</h2>
-            <p class="lead">A few lines are enough: what your business does and what you'd like to automate. I'll reply with questions or a rough plan and price, usually the same day.</p>
+            <h2>{{ui.contactTitle}}</h2>
+            <p class="lead">{{ui.contactSub}}</p>
           </div>
           <div class="cta-buttons">
             {{contactButtons}}
@@ -197,11 +200,11 @@
   <div class="modal" id="modal" aria-hidden="true">
     <div class="modal-backdrop" data-close></div>
     <article class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <button class="icon-btn modal-close" data-close aria-label="Close">{{icon.close}}</button>
+      <button class="icon-btn modal-close" data-close aria-label="{{ui.close}}">{{icon.close}}</button>
       <div id="modalBody"></div>
     </article>
   </div>
 
-  <script src="app.js" defer></script>
+  <script src="{{base}}app.js" defer></script>
 </body>
 </html>

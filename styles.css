@@ -114,6 +114,16 @@ img { max-width: 100%; display: block; }
 }
 @media (max-width: 420px) { .nav-actions .btn { display: none; } }
 
+/* Language switcher: EN / ET / RU */
+.lang-switch {
+  display: inline-flex; height: 38px; padding: 3px; gap: 2px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--surface); font-size: 0.78rem; font-weight: 600;
+}
+.lang-switch a { display: grid; place-items: center; min-width: 32px; padding: 0 6px; border-radius: 7px; color: var(--muted); }
+.lang-switch a:hover { color: var(--text); }
+.lang-switch a[aria-current="page"] { background: var(--accent-soft); color: var(--accent); }
+@media (max-width: 480px) { .logo span:last-child { display: none; } }
+
 /* ---------- Hero ---------- */
 .hero { padding: 64px 0 80px; position: relative; }
 .hero::before {
@@ -288,7 +298,7 @@ img { max-width: 100%; display: block; }
 .price { display: flex; flex-direction: column; gap: 14px; }
 .price.featured { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), var(--shadow); position: relative; }
 .price.featured::after {
-  content: "Most popular"; position: absolute; top: -11px; left: 24px; font-size: 0.72rem; font-weight: 700;
+  content: attr(data-badge); position: absolute; top: -11px; left: 24px; font-size: 0.72rem; font-weight: 700;
   background: var(--accent); color: var(--accent-ink); padding: 3px 10px; border-radius: 999px;
 }
 .price-amount { font-family: "Space Grotesk", sans-serif; font-size: 1.7rem; font-weight: 700; }
